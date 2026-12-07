@@ -1,11 +1,13 @@
-# Part A — Data foundation
+# Overview
 
-This part audits the generated raw CSVs, cleans them with pandas, writes the
-clean tables and SQLite database, and runs the SQL analyses used by later
-parts. The source generator (`generate_data.py`) and `mock_llm.py` are kept
+This project demonstrates an end-to-end subscriber retention and support
+workflow using synthetic Tata Play data. It audits and prepares subscriber and
+recharge data, predicts churn, segments subscribers, estimates revenue at risk,
+and applies ticket classification and policy retrieval to support retention
+decisions. The source generator (`generate_data.py`) and `mock_llm.py` are kept
 unmodified.
 
-## Reproduce (Parts A-D)
+# Reproduce
 
 Use Python 3.11 or 3.12 from the repository root. Run these commands in order:
 each part consumes files produced by the preceding parts. The project virtual
@@ -42,6 +44,12 @@ The generator's final output line is:
 ```text
 generated: subscribers=2415 recharges_raw=13055 tickets=150 policy_files=5
 ```
+
+# Part A — Data foundation
+
+This part audits the generated raw CSVs, cleans them with pandas, writes the
+clean tables and SQLite database, and runs the SQL analyses used by later
+parts.
 
 `DataFoundation.py` regenerates `data/clean/subscribers.csv`,
 `data/clean/recharges.csv`, `data/clean/plans.csv`, and `data/tataplay.db`, then
@@ -202,9 +210,9 @@ Successful recharges, ordered by `recharge_date, recharge_id`:
 | R000057 | 2026-02-15 | 498 | 1,992 |
 | R000058 | 2026-03-13 | 498 | 2,490 |
 
+# Part B — Churn prediction
 
-# Churn Prediction You Can Trust
-# Frame the problem
+## Frame the problem
   1) what decision the prediction drives
   - Which subscribers should be contacted first?
   - Who should receive a retention offer?
@@ -233,7 +241,7 @@ Successful recharges, ordered by `recharge_date, recharge_id`:
 
   - Therefore, missing a subscriber who churns is 4 times more expensive than giving an unnecessary retention offer.
 
-# Part B - Churn prediction
+## Model training and evaluation
 
 Run the end-to-end feature preparation, validation experiments, model selection,
 test evaluation, and artifact export with:
@@ -692,7 +700,7 @@ All **15/15** briefs were valid and consistent.
 Every brief cites `retention_offers_policy.txt`; the JSONL records are in
 `outputs/retention_briefs.jsonl`.
 
-## Limitations and Next Steps
+# Limitations and Next Steps
 
 - The subscriber, recharge, ticket, and policy-evaluation data are synthetic;
   performance and segments may not represent real customer behavior.
